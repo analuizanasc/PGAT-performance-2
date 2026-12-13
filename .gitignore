@@ -1,0 +1,4 @@
+node_modules/
+test/k6/reports/*
+!test/k6/reports/.gitkeep
+.DS_Store

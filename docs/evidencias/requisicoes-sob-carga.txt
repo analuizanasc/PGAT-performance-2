@@ -1,0 +1,75 @@
+# Requests manuais (curl) feitas antes e DURANTE uma carga de fundo do k6
+# Data: 13/12/2026 08:05:07 | API reiniciada em http://localhost:3001
+# Carga de fundo: k6 run --scenario navegacao_modelo_aberto -e TAXA_PICO=20 -e PLATO=40s tests/carga.test.js
+# (20 iterações/s x 4 requests = ~80 req/s no platô)
+
+## 1) Sem carga: referência
+$ curl -X POST 'http://localhost:3001/auth/register'  -d '{"name":"Evidencia","email":"evidencia.1797159907@k6.teste","password":"Senha@123"}'
+HTTP 201 | tempo total 0.020905s
+corpo: {"user":{"id":442,"name":"Evidencia","email":"evidencia.1797159907@k6.teste"}}
+
+$ curl -X GET 'http://localhost:3001/products?category=Electronics&page=1&limit=10'  
+HTTP 200 | tempo total 0.052774s
+corpo: {"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":1,"price":49.9,"stock":20,"createdAt":"2
+
+$ curl -X GET 'http://localhost:3001/search/products?q=notebook&category=Electronics'  
+HTTP 200 | tempo total 0.052979s
+corpo: {"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":1,"price":49.9,"stock":20,"createdAt":"2
+
+$ curl -X POST 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 201 | tempo total 0.053555s
+corpo: {"id":41,"userId":442,"items":[{"productId":10,"name":"Running Shoes 1","quantity":1,"unitPrice":386.77}],"total":386.77,"status":"PENDING","createdAt":"2026-12
+
+$ curl -X GET 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 200 | tempo total 0.053437s
+corpo: {"items":[{"id":41,"userId":442,"items":[{"productId":10,"name":"Running Shoes 1","quantity":1,"unitPrice":386.77}],"total":386.77,"status":"PENDING","createdAt
+
+## 2) Durante o platô da carga de fundo (~80 req/s)
+$ curl -X GET 'http://localhost:3001/products?category=Electronics&page=1&limit=10'  
+HTTP 200 | tempo total 0.803939s
+corpo: {"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":1,"price":49.9,"stock":20,"createdAt":"2
+
+$ curl -X GET 'http://localhost:3001/search/products?q=notebook&category=Electronics'  
+HTTP 200 | tempo total 0.054769s
+corpo: {"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":1,"price":49.9,"stock":20,"createdAt":"2
+
+$ curl -X POST 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 503 | tempo total 0.054206s
+corpo: {"error":"Falha temporária ao processar a solicitação"}
+
+$ curl -X POST 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 503 | tempo total 0.052693s
+corpo: {"error":"Falha temporária ao processar a solicitação"}
+
+$ curl -X POST 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 503 | tempo total 0.051956s
+corpo: {"error":"Falha temporária ao processar a solicitação"}
+
+$ curl -X POST 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 503 | tempo total 0.053399s
+corpo: {"error":"Falha temporária ao processar a solicitação"}
+
+$ curl -X POST 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 503 | tempo total 0.053305s
+corpo: {"error":"Falha temporária ao processar a solicitação"}
+
+$ curl -X GET 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 503 | tempo total 0.054286s
+corpo: {"error":"Falha temporária ao processar a solicitação"}
+
+$ curl -X GET 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 503 | tempo total 0.053164s
+corpo: {"error":"Falha temporária ao processar a solicitação"}
+
+$ curl -X GET 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 200 | tempo total 0.053671s
+corpo: {"items":[{"id":41,"userId":442,"items":[{"productId":10,"name":"Running Shoes 1","quantity":1,"unitPrice":386.77}],"total":386.77,"status":"PENDING","createdAt
+
+$ curl -X GET 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 503 | tempo total 0.054586s
+corpo: {"error":"Falha temporária ao processar a solicitação"}
+
+$ curl -X GET 'http://localhost:3001/orders' -H 'Authorization: Bearer <token>' 
+HTTP 503 | tempo total 0.052666s
+corpo: {"error":"Falha temporária ao processar a solicitação"}
+

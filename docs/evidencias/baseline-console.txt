@@ -1,0 +1,162 @@
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: tests/baseline.test.js
+ web dashboard:
+        output: -
+     scenarios: (100.00%) 3 scenarios, 12 max VUs, 3m0s max duration (incl. graceful stop):
+              * compra_modelo_fechado: Up to 1 looping VUs for 2m30s over 4 stages (gracefulRampDown: 30s, exec: jornadaDeCompra, gracefulStop: 30s)
+              * gestao_catalogo_admin: 1 looping VUs for 2m30s (exec: gestaoCatalogo, gracefulStop: 30s)
+              * navegacao_modelo_aberto: Up to 1.00 iterations/s for 2m30s over 4 stages (maxVUs: 5-10, exec: navegacaoCatalogo, gracefulStop: 30s)
+     ✓ criar produto: status 201
+     ✓ criar produto: nome confere
+     ✓ produtos: status 200
+     ✓ produtos: resposta paginada
+     ✓ produto: status 200
+     ✓ produto: id confere
+     ✓ estoque: status 200
+     ✓ estoque: é número
+     ✓ categorias: status 200
+     ✓ categorias: lista não vazia
+     ✓ remover produto: status 204
+     █ setup
+       ✓ login: status 200
+       ✓ login: retorna token
+       ✓ criar produto: status 201
+       ✓ criar produto: nome confere
+     █ 01 Cadastro e login
+       ✓ cadastro: status 201
+       ✓ cadastro: retorna o e-mail cadastrado
+       ✓ login: status 200
+       ✓ login: retorna token
+       ✓ me: status 200
+       ✓ me: token identifica o usuário certo
+     █ 02 Busca do produto
+       ✓ busca: status 200
+       ✓ busca: encontrou produtos
+       ✓ produto: status 200
+       ✓ produto: id confere
+       ✓ estoque: status 200
+       ✓ estoque: é número
+     █ 03 Carrinho
+       ✓ carrinho: item adicionado (201)
+       ✓ carrinho: contém o produto
+       ✓ carrinho: status 200
+       ✓ carrinho: tem itens
+     █ 04 Pedido e acompanhamento
+       ✓ pedido: criado (201)
+       ✓ pedido: status PENDING
+       ✓ pedidos: status 200
+       ✓ pedidos: retorna lista
+       ✓ pedidos: lista contém o pedido criado
+       ✓ pedido: consulta 200
+       ✓ pedido: id confere
+     █ teardown
+       ✓ remover produto: status 204
+     checks...................................: 100.00% ✓ 1526     ✗ 0  
+     data_received............................: 686 kB  4.5 kB/s
+     data_sent................................: 139 kB  915 B/s
+   ✓ dropped_iterations.......................: 0       0/s
+     erros_aplicacao..........................: 0.00%   ✓ 0        ✗ 777
+     ✓ { endpoint:DELETE /products/:id }......: 0.00%   ✓ 0        ✗ 43 
+     ✓ { endpoint:GET /auth/me }..............: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:GET /cart }.................: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:GET /categories }...........: 0.00%   ✓ 0        ✗ 135
+     ✓ { endpoint:GET /orders }...............: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:GET /orders/:id }...........: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:GET /products }.............: 0.00%   ✓ 0        ✗ 135
+     ✓ { endpoint:GET /products/:id }.........: 0.00%   ✓ 0        ✗ 135
+     ✓ { endpoint:GET /products/:id/stock }...: 0.00%   ✓ 0        ✗ 150
+     ✓ { endpoint:GET /search/products }......: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:POST /auth/login }..........: 0.00%   ✓ 0        ✗ 16 
+     ✓ { endpoint:POST /auth/register }.......: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:POST /cart/items }..........: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:POST /orders }..............: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:POST /products }............: 0.00%   ✓ 0        ✗ 43 
+     group_duration...........................: count=60  avg=56.41ms  min=2.82ms  med=55.13ms  max=115.4ms  p(90)=113.03ms p(95)=113.81ms
+     http_req_blocked.........................: count=778 avg=24.3µs   min=1µs     med=6µs      max=2.2ms    p(90)=15µs     p(95)=19.14µs 
+     http_req_connecting......................: count=778 avg=10.84µs  min=0s      med=0s       max=653µs    p(90)=0s       p(95)=0s      
+     http_req_duration........................: count=778 avg=14.33ms  min=118µs   med=974.49µs max=58.3ms   p(90)=54.44ms  p(95)=54.71ms 
+     ✓ { endpoint:DELETE /products/:id }......: count=43  avg=3.08ms   min=936µs   med=3.12ms   max=13.39ms  p(90)=3.59ms   p(95)=5.71ms  
+     ✓ { endpoint:GET /auth/me }..............: count=15  avg=676.93µs min=491µs   med=596µs    max=1.55ms   p(90)=888.2µs  p(95)=1.09ms  
+     ✓ { endpoint:GET /cart }.................: count=15  avg=1.16ms   min=807µs   med=1.06ms   max=2.07ms   p(90)=1.41ms   p(95)=1.61ms  
+     ✓ { endpoint:GET /categories }...........: count=135 avg=432.27µs min=118µs   med=367µs    max=1.76ms   p(90)=619.6µs  p(95)=816.69µs
+     ✓ { endpoint:GET /orders }...............: count=15  avg=54.03ms  min=51.9ms  med=54.12ms  max=55.71ms  p(90)=54.94ms  p(95)=55.2ms  
+     ✓ { endpoint:GET /orders/:id }...........: count=15  avg=1.91ms   min=848µs   med=2.15ms   max=2.91ms   p(90)=2.77ms   p(95)=2.82ms  
+     ✓ { endpoint:GET /products }.............: count=135 avg=54.09ms  min=51.06ms med=54.32ms  max=58.3ms   p(90)=54.75ms  p(95)=54.94ms 
+     ✓ { endpoint:GET /products/:id }.........: count=135 avg=828.93µs min=238µs   med=789µs    max=2.69ms   p(90)=1.1ms    p(95)=1.21ms  
+     ✓ { endpoint:GET /products/:id/stock }...: count=150 avg=695.65µs min=180µs   med=619.49µs max=2.57ms   p(90)=1.01ms   p(95)=1.16ms  
+     ✓ { endpoint:GET /search/products }......: count=15  avg=54.13ms  min=51.73ms med=54.56ms  max=54.91ms  p(90)=54.8ms   p(95)=54.86ms 
+     ✓ { endpoint:POST /auth/login }..........: count=16  avg=20.03ms  min=6.8ms   med=21.09ms  max=27.74ms  p(90)=21.98ms  p(95)=23.44ms 
+     ✓ { endpoint:POST /auth/register }.......: count=15  avg=29.2ms   min=22.76ms med=29.63ms  max=32.61ms  p(90)=31.63ms  p(95)=32.02ms 
+     ✓ { endpoint:POST /cart/items }..........: count=15  avg=3.32ms   min=1.71ms  med=3.63ms   max=4.76ms   p(90)=3.96ms   p(95)=4.24ms  
+     ✓ { endpoint:POST /orders }..............: count=15  avg=55.31ms  min=53.19ms med=55.56ms  max=56.98ms  p(90)=56.34ms  p(95)=56.58ms 
+     ✓ { endpoint:POST /products }............: count=43  avg=2.94ms   min=526µs   med=3.3ms    max=5.15ms   p(90)=3.94ms   p(95)=4.05ms  
+       { expected_response:true }.............: count=778 avg=14.33ms  min=118µs   med=974.49µs max=58.3ms   p(90)=54.44ms  p(95)=54.71ms 
+     http_req_failed..........................: 0.00%   ✓ 0        ✗ 778
+     http_req_receiving.......................: count=778 avg=64.84µs  min=9µs     med=47µs     max=1.12ms   p(90)=130µs    p(95)=152.14µs
+     http_req_sending.........................: count=778 avg=25.84µs  min=3µs     med=21µs     max=152µs    p(90)=47µs     p(95)=67.14µs 
+     http_req_tls_handshaking.................: count=778 avg=0s       min=0s      med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting.........................: count=778 avg=14.24ms  min=105µs   med=899µs    max=58.01ms  p(90)=54.3ms   p(95)=54.53ms 
+     http_reqs................................: 778     5.10789/s
+     ✓ { endpoint:DELETE /products/:id }......: 43      0.282313/s
+     ✓ { endpoint:GET /auth/me }..............: 15      0.098481/s
+     ✓ { endpoint:GET /cart }.................: 15      0.098481/s
+     ✓ { endpoint:GET /categories }...........: 135     0.886331/s
+     ✓ { endpoint:GET /orders }...............: 15      0.098481/s
+     ✓ { endpoint:GET /orders/:id }...........: 15      0.098481/s
+     ✓ { endpoint:GET /products }.............: 135     0.886331/s
+     ✓ { endpoint:GET /products/:id }.........: 135     0.886331/s
+     ✓ { endpoint:GET /products/:id/stock }...: 150     0.984812/s
+     ✓ { endpoint:GET /search/products }......: 15      0.098481/s
+     ✓ { endpoint:POST /auth/login }..........: 16      0.105047/s
+     ✓ { endpoint:POST /auth/register }.......: 15      0.098481/s
+     ✓ { endpoint:POST /cart/items }..........: 15      0.098481/s
+     ✓ { endpoint:POST /orders }..............: 15      0.098481/s
+     ✓ { endpoint:POST /products }............: 43      0.282313/s
+     iteration_duration.......................: count=188 avg=1.49s    min=52.17ms med=57.95ms  max=9.4s     p(90)=4.98s    p(95)=7.85s   
+     iterations...............................: 188     1.234297/s
+     jornada_compra_duracao...................: count=15  avg=8.08s    min=6.17s   med=8.14s    max=9.4s     p(90)=9.16s    p(95)=9.38s   
+     jornada_compra_sucesso...................: 100.00% ✓ 15       ✗ 0  
+     jornada_compra_tempo_api.................: count=15  avg=222.06ms min=214.6ms med=219.55ms max=229.99ms p(90)=228.21ms p(95)=229.33ms
+     pedidos_criados..........................: 15      0.098481/s
+     respostas_4xx............................: 0.00%   ✓ 0        ✗ 777
+     ✓ { endpoint:DELETE /products/:id }......: 0.00%   ✓ 0        ✗ 43 
+     ✓ { endpoint:GET /auth/me }..............: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:GET /cart }.................: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:GET /categories }...........: 0.00%   ✓ 0        ✗ 135
+     ✓ { endpoint:GET /orders }...............: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:GET /orders/:id }...........: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:GET /products }.............: 0.00%   ✓ 0        ✗ 135
+     ✓ { endpoint:GET /products/:id }.........: 0.00%   ✓ 0        ✗ 135
+     ✓ { endpoint:GET /products/:id/stock }...: 0.00%   ✓ 0        ✗ 150
+     ✓ { endpoint:GET /search/products }......: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:POST /auth/login }..........: 0.00%   ✓ 0        ✗ 16 
+     ✓ { endpoint:POST /auth/register }.......: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:POST /cart/items }..........: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:POST /orders }..............: 0.00%   ✓ 0        ✗ 15 
+     ✓ { endpoint:POST /products }............: 0.00%   ✓ 0        ✗ 43 
+     usuarios_cadastrados.....................: 15      0.098481/s
+     vus......................................: 1       min=1      max=2
+     vus_max..................................: 7       min=7      max=7
+SLO por endpoint (baseline)
+| Endpoint | Requests | Média (ms) | p95 (ms) | Máx (ms) | Erros da aplicação | Respostas 4xx | Dentro do SLO? |
+|---|---:|---:|---:|---:|---:|---:|:---:|
+| POST /auth/register | 15 | 29 | 32 | 33 | 0.00% | 0.00% | sim |
+| POST /auth/login | 16 | 20 | 23 | 28 | 0.00% | 0.00% | sim |
+| GET /auth/me | 15 | 1 | 1 | 2 | 0.00% | 0.00% | sim |
+| GET /categories | 135 | 0 | 1 | 2 | 0.00% | 0.00% | sim |
+| GET /products | 135 | 54 | 55 | 58 | 0.00% | 0.00% | sim |
+| POST /products | 43 | 3 | 4 | 5 | 0.00% | 0.00% | sim |
+| GET /products/:id | 135 | 1 | 1 | 3 | 0.00% | 0.00% | sim |
+| GET /products/:id/stock | 150 | 1 | 1 | 3 | 0.00% | 0.00% | sim |
+| DELETE /products/:id | 43 | 3 | 6 | 13 | 0.00% | 0.00% | sim |
+| GET /search/products | 15 | 54 | 55 | 55 | 0.00% | 0.00% | sim |
+| POST /cart/items | 15 | 3 | 4 | 5 | 0.00% | 0.00% | sim |
+| GET /cart | 15 | 1 | 2 | 2 | 0.00% | 0.00% | sim |
+| POST /orders | 15 | 55 | 57 | 57 | 0.00% | 0.00% | sim |
+| GET /orders | 15 | 54 | 55 | 56 | 0.00% | 0.00% | sim |
+| GET /orders/:id | 15 | 2 | 3 | 3 | 0.00% | 0.00% | sim |
